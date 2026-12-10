@@ -54,6 +54,19 @@
 **1. Create the database and table**
 Created a `zepto` table with suitable data types (numeric for prices, integer for quantities, boolean for stock status).
 
+CREATE TABLE zepto (
+  sku_id SERIAL PRIMARY KEY,
+  category VARCHAR(120),
+  name VARCHAR(150) NOT NULL,
+  mrp NUMERIC(8,2),
+  discountPercent NUMERIC(5,2),
+  availableQuantity INTEGER,
+  discountedSellingPrice NUMERIC(8,2),
+  weightInGms INTEGER,
+  outOfStock BOOLEAN,
+  quantity INTEGER
+);
+
 **2. Import the data**
 Loaded the CSV with pgAdmin's import tool. The first import failed with a UTF-8 encoding error, which I fixed by saving the file as CSV UTF-8.
 
